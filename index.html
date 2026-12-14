@@ -23,8 +23,14 @@ iframe.win{height:720px}
   <p>A design sample. All names and numbers are made up.</p>
   <h2>1. Last week's win</h2>
   <iframe class="win" src="app.html?loop" title="You saved $416 last week"></iframe>
-  <h2>2. Plan next week: two options</h2>
+  <h2 id="next">2. Plan next week: two options</h2>
   <iframe src="app.html#plan" title="Plan next week"></iframe>
 </main>
+<script>
+addEventListener("message",e=>{
+  if(e.data!=="plan"||e.source!==document.querySelector("iframe.win").contentWindow)return;
+  document.getElementById("next").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+});
+</script>
 </body>
 </html>

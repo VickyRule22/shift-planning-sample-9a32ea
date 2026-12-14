@@ -189,7 +189,7 @@ document.querySelectorAll(".pick").forEach(b=>b.onclick=()=>{
     p.classList.toggle("on",on);btn.setAttribute("aria-pressed",on);btn.textContent=on?"Your pick ✓":"Choose this plan";
   });
 });
-$("next").onclick=()=>show("plan");
+$("next").onclick=()=>{if(location.search==="?loop"&&parent!==window)parent.postMessage("plan","*");else show("plan")};
 $("back").onclick=()=>{show("party");confetti()};
 $("again").onclick=confetti;
 $("send").onclick=()=>{
