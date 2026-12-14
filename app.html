@@ -198,7 +198,9 @@ $("send").onclick=()=>{
   show("sent");
 };
 $("edit").onclick=()=>show("plan");
+const loop=location.search==="?loop";
 if(location.hash==="#plan")show("plan");else{confetti();countUp()}
+if(loop&&!still)setInterval(()=>{if(!$("party").hidden&&!document.hidden){confetti();countUp()}},6000);
 </script>
 </body>
 </html>
