@@ -192,5 +192,6 @@ document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{last={i,month};i++;
 $("undo").onclick=()=>{if(!last)return;({i,month}=last);last=null;$("toast").classList.remove("on");render()};
 render();
 </script>
+<script>/* view only for now: delete this line to make buttons work again */document.querySelectorAll("body>main,body>.page,body>#layer").forEach(e=>e.inert=true)</script>
 </body>
 </html>

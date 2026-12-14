@@ -27,6 +27,13 @@ iframe.win{height:720px}
   <iframe src="app.html#plan" title="Plan next week"></iframe>
 </main>
 <script>
+const plan=document.querySelector("iframe:not(.win)");
+function fit(){
+  const main=plan.contentDocument&&plan.contentDocument.querySelector("main");
+  if(!main)return;
+  new ResizeObserver(()=>{plan.style.height=main.offsetHeight+2+"px"}).observe(main);
+}
+plan.addEventListener("load",fit);fit();
 addEventListener("message",e=>{
   if(e.data!=="plan"||e.source!==document.querySelector("iframe.win").contentWindow)return;
   document.getElementById("next").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});

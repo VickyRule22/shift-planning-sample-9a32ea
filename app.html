@@ -202,5 +202,6 @@ const loop=location.search==="?loop";
 if(location.hash==="#plan")show("plan");else{confetti();countUp()}
 if(loop&&!still)setInterval(()=>{if(!$("party").hidden&&!document.hidden){confetti();countUp()}},6000);
 </script>
+<script>/* view only for now: delete this line to make buttons work again */document.querySelectorAll("body>main,body>.page,body>#layer").forEach(e=>e.inert=true)</script>
 </body>
 </html>
