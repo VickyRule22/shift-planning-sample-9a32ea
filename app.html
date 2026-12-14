@@ -39,9 +39,9 @@ h2.q{font:400 clamp(36px,5vw,60px)/1.05 var(--serif);margin-top:36px}
 .plan{display:flex;flex-direction:column;gap:16px;text-align:left;border:1px solid var(--hair);border-radius:16px;padding:24px;background:rgba(255,255,255,.03);transition:border-color .25s,background .25s}
 .plan.on{border-color:var(--mark);background:rgba(255,233,122,.07)}
 .plan h3{font:400 32px/1.1 var(--serif)}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;border-block:1px solid var(--hair);padding:14px 0}
-.facts b{display:block;font:400 30px/1.1 var(--serif)}
-.facts span{font-size:12.5px;color:var(--faint)}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.head>b{font:400 38px/1 var(--serif);color:var(--mark)}
+.shifts p{font-size:14px;margin-bottom:4px}
 .plan ul{list-style:none;padding:0;color:var(--soft);font-size:14px}
 .plan li{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
 .risk{border-radius:10px;padding:13px 15px;font-size:14px;border:1px solid var(--hair)}
@@ -53,10 +53,11 @@ h2.q{font:400 clamp(36px,5vw,60px)/1.05 var(--serif);margin-top:36px}
 .pick{margin-top:auto;min-height:48px;border-radius:9px;border:1px solid var(--hair);font-weight:600}
 .pick:hover{border-color:#fff}
 .on .pick{background:var(--mark);color:var(--ink);border-color:var(--mark)}
-.more summary{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--hair);border-radius:9px;cursor:pointer;list-style:none;font-weight:500}
+.more summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;list-style:none;color:var(--soft);text-decoration:underline;text-underline-offset:4px}
 .more summary::-webkit-details-marker{display:none}
-.more summary:hover{border-color:#fff}
-.more .risk{margin:12px 0 6px}
+.more summary:hover{color:#fff}
+.more .risk{margin:6px 0}
+.more p{color:var(--soft);font-size:14px}
 .together{margin-top:22px;border-top:1px solid var(--hair);padding-top:22px}
 textarea{width:100%;max-width:640px;min-height:76px;margin-top:10px;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid var(--hair);resize:vertical;display:block}
 .acts{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin-top:16px}
@@ -81,15 +82,17 @@ textarea{width:100%;max-width:640px;min-height:76px;margin-top:10px;padding:12px
   <section class="screen" id="plan" hidden>
     <span class="lab">Harbor Building · Week of Dec 21 · Sample data</span>
     <h2 class="q">Two good ways to run next week.</h2>
-    <p class="sub">$860 left for December's goal, or $287 for each of the 3 weeks left.</p>
+    <p class="sub">$860 left for December's goal.</p>
     <div class="plans">
       <article class="plan" data-name="Conservative Savings">
-        <h3>Conservative Savings</h3>
-        <div class="facts"><div><b>4</b><span>hours trimmed</span></div><div><b>$104</b><span>saved</span></div><div><b>$756</b><span>left for December's goal</span></div></div>
+        <div class="head"><h3>Conservative Savings</h3><b>$104</b></div>
+        <div class="shifts">
+        <p><b>4</b> hours trimmed</p>
         <ul>
           <li><span>Sarah, Wed</span><span>9–11 AM</span></li>
           <li><span>Marcus, Thu</span><span>3–5 PM</span></li>
         </ul>
+        </div>
         <details class="more">
           <summary>Details</summary>
           <div class="risk"><b>Minimal risk to cleanliness</b>Both are slow stretches, and every cleaning round stays.</div>
@@ -98,8 +101,9 @@ textarea{width:100%;max-width:640px;min-height:76px;margin-top:10px;padding:12px
         <button class="pick" aria-pressed="false">Choose this plan</button>
       </article>
       <article class="plan" data-name="Ambitious Savings">
-        <h3>Ambitious Savings</h3>
-        <div class="facts"><div><b>11</b><span>hours trimmed</span></div><div><b>$286</b><span>saved</span></div><div><b>$574</b><span>left for December's goal</span></div></div>
+        <div class="head"><h3>Ambitious Savings</h3><b>$286</b></div>
+        <div class="shifts">
+        <p><b>11</b> hours trimmed</p>
         <ul>
           <li><span>Sarah, Wed</span><span>9–11 AM</span></li>
           <li><span>Marcus, Thu</span><span>3–5 PM</span></li>
@@ -107,7 +111,12 @@ textarea{width:100%;max-width:640px;min-height:76px;margin-top:10px;padding:12px
           <li><span>Dee, Mon</span><span>3–5 PM</span></li>
           <li><span>Dee, Tue</span><span>2–5 PM</span></li>
         </ul>
-        <div class="risk warn"><b>Medium risk to cleanliness</b><div class="scale" aria-hidden="true"><span>Minimal</span><span class="now">Medium</span><span>Critical</span></div>About a 40% chance things get less clean than usual. This week last year had extra people for the holidays.<br>Also watch: the lobby floor polish slips a week, Tuesday loses a restroom round, and three people get smaller paychecks.</div>
+        </div>
+        <div class="risk warn"><b>Medium risk to cleanliness</b><div class="scale" aria-hidden="true"><span>Minimal</span><span class="now">Medium</span><span>Critical</span></div>About a 40% chance things get less clean than usual. This week last year had extra people for the holidays.</div>
+        <details class="more">
+          <summary>Details</summary>
+          <p>Also watch: the lobby floor polish slips a week, Tuesday loses a restroom round, and three people get smaller paychecks.</p>
+        </details>
         <button class="pick" aria-pressed="false">Choose this plan</button>
       </article>
     </div>
