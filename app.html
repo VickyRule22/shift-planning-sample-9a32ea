@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Shift Plan (sample)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&family=Space+Mono&display=swap">
+<style>
+:root{--carbon:#0b0b0c;--fg:#F4F4F2;--soft:rgba(244,244,242,.72);--faint:rgba(244,244,242,.52);--hair:rgba(255,255,255,.12);
+--mark:#FFE97A;--paper:#FBFAF6;--ink:#141414;
+--serif:"Instrument Serif","Times New Roman",serif;--ui:Inter,system-ui,sans-serif;--mono:"Space Mono",ui-monospace,monospace;--out:cubic-bezier(.16,1,.3,1);color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font:15px/1.5 var(--ui);color:var(--fg);background:radial-gradient(60% 50% at 50% 0%,#2a2c31,transparent 70%),var(--carbon);font-variant-numeric:tabular-nums}
+button,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--mark);outline-offset:3px}
+h1,h2,h3,p,ul{margin:0}
+[hidden]{display:none!important}
+.lab{font:11px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.screen{max-width:1080px;margin:0 auto;padding:28px clamp(20px,5vw,56px) 56px;animation:in .7s var(--out) both}
+@keyframes in{from{opacity:0;transform:translateY(16px)}}
+.go{min-height:52px;padding:13px 30px;border-radius:9px;font-weight:600;color:#111;background:linear-gradient(180deg,#fff,#d2d2cf);transition:transform .4s var(--out)}
+.go:hover{transform:translateY(-2px)}
+.quiet{min-height:44px;color:var(--soft);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--hair)}
+.quiet:hover{color:#fff}
+/* 1: celebrate */
+.party{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px}
+.party h1{font:400 clamp(40px,6vw,72px)/1.05 var(--serif)}
+.amount{display:block;font-size:clamp(120px,27vw,300px);line-height:.95;color:var(--mark);animation:pop .9s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.party p{font-size:18px;color:var(--soft);max-width:520px}
+/* 2: plans */
+h2.q{font:400 clamp(36px,5vw,60px)/1.05 var(--serif);margin-top:36px}
+.sub{color:var(--soft);font-size:17px;margin-top:12px;max-width:640px}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+@media(max-width:780px){.plans{grid-template-columns:1fr}}
+.plan{display:flex;flex-direction:column;gap:16px;text-align:left;border:1px solid var(--hair);border-radius:16px;padding:24px;background:rgba(255,255,255,.03);transition:border-color .25s,background .25s}
+.plan.on{border-color:var(--mark);background:rgba(255,233,122,.07)}
+.plan h3{font:400 32px/1.1 var(--serif)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;border-block:1px solid var(--hair);padding:14px 0}
+.facts b{display:block;font:400 30px/1.1 var(--serif)}
+.facts span{font-size:12.5px;color:var(--faint)}
+.plan ul{list-style:none;padding:0;color:var(--soft);font-size:14px}
+.plan li{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
+.risk{border-radius:10px;padding:13px 15px;font-size:14px;border:1px solid var(--hair)}
+.risk.warn{background:var(--paper);color:var(--ink);border:0;border-left:6px solid var(--mark)}
+.risk b{display:block;margin-bottom:3px}
+.scale{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:10px 0;text-align:center;font-size:12px;color:#77776f}
+.scale span{border-top:6px solid #E5E3DA;padding-top:4px}
+.scale .now{border-color:#A85A10;color:var(--ink);font-weight:600}
+.pick{margin-top:auto;min-height:48px;border-radius:9px;border:1px solid var(--hair);font-weight:600}
+.pick:hover{border-color:#fff}
+.on .pick{background:var(--mark);color:var(--ink);border-color:var(--mark)}
+.more summary{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--hair);border-radius:9px;cursor:pointer;list-style:none;font-weight:500}
+.more summary::-webkit-details-marker{display:none}
+.more summary:hover{border-color:#fff}
+.more .risk{margin:12px 0 6px}
+.together{margin-top:22px;border-top:1px solid var(--hair);padding-top:22px}
+textarea{width:100%;max-width:640px;min-height:76px;margin-top:10px;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid var(--hair);resize:vertical;display:block}
+.acts{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin-top:16px}
+/* 3: shared */
+.note{background:var(--paper);color:var(--ink);border-radius:12px;padding:20px 22px;margin-top:26px;max-width:640px}
+.note .lab{color:#5D5D58}
+.note p{margin-top:8px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<main>
+  <section class="screen party" id="party">
+    <span class="lab">Harbor Building · Week of Dec 7 · Sample data</span>
+    <h1>You saved <span class="amount" id="amt">$416</span> last week!</h1>
+    <button class="go" id="next">Plan next week</button>
+    <button class="quiet" id="again">More confetti</button>
+  </section>
+
+  <section class="screen" id="plan" hidden>
+    <span class="lab">Harbor Building · Week of Dec 21 · Sample data</span>
+    <h2 class="q">Two good ways to run next week.</h2>
+    <p class="sub">$860 left for December's goal, or $287 for each of the 3 weeks left.</p>
+    <div class="plans">
+      <article class="plan" data-name="Conservative Savings">
+        <h3>Conservative Savings</h3>
+        <div class="facts"><div><b>4</b><span>hours trimmed</span></div><div><b>$104</b><span>saved</span></div><div><b>$756</b><span>left for December's goal</span></div></div>
+        <ul>
+          <li><span>Sarah, Wed</span><span>9–11 AM</span></li>
+          <li><span>Marcus, Thu</span><span>3–5 PM</span></li>
+        </ul>
+        <details class="more">
+          <summary>Details</summary>
+          <div class="risk"><b>Minimal risk to cleanliness</b>Both are slow stretches, and every cleaning round stays.</div>
+          <a class="quiet" href="one-at-a-time.html">Go through these one at a time</a>
+        </details>
+        <button class="pick" aria-pressed="false">Choose this plan</button>
+      </article>
+      <article class="plan" data-name="Ambitious Savings">
+        <h3>Ambitious Savings</h3>
+        <div class="facts"><div><b>11</b><span>hours trimmed</span></div><div><b>$286</b><span>saved</span></div><div><b>$574</b><span>left for December's goal</span></div></div>
+        <ul>
+          <li><span>Sarah, Wed</span><span>9–11 AM</span></li>
+          <li><span>Marcus, Thu</span><span>3–5 PM</span></li>
+          <li><span>Marcus, Mon</span><span>7–9 AM</span></li>
+          <li><span>Dee, Mon</span><span>3–5 PM</span></li>
+          <li><span>Dee, Tue</span><span>2–5 PM</span></li>
+        </ul>
+        <div class="risk warn"><b>Medium risk to cleanliness</b><div class="scale" aria-hidden="true"><span>Minimal</span><span class="now">Medium</span><span>Critical</span></div>About a 40% chance things get less clean than usual. This week last year had extra people for the holidays.<br>Also watch: the lobby floor polish slips a week, Tuesday loses a restroom round, and three people get smaller paychecks.</div>
+        <button class="pick" aria-pressed="false">Choose this plan</button>
+      </article>
+    </div>
+    <div class="together">
+      <label for="msg"><b>Decide it together.</b> <span style="color:var(--soft)">Jordan, your manager, sees the same two plans and the same risks.</span></label>
+      <textarea id="msg" placeholder="Add a note (optional). Example: There's a tenant party Wednesday."></textarea>
+      <div class="acts">
+        <button class="go" id="send">Ask Jordan to weigh in</button>
+        <button class="quiet" id="back">Back</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="sent" hidden aria-live="polite">
+    <span class="lab">Sample only · nothing is really sent</span>
+    <h2 class="q">You and Jordan are on it together.</h2>
+    <p class="sub">No schedule changes until you both agree, and the team hears nothing yet.</p>
+    <div class="note">
+      <span class="lab">What Jordan sees</span>
+      <p><b id="lean"></b></p>
+      <p id="said"></p>
+      <p>Both plans, side by side: $104 with minimal risk to cleanliness, or $286 with medium risk (about a 40% chance).</p>
+    </div>
+    <div class="acts"><button class="go" id="edit">Back to the plans</button></div>
+  </section>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const cv=$("fx"),cx=cv.getContext("2d");
+let bits=[],raf;
+function confetti(){
+  if(still)return;
+  const d=devicePixelRatio||1,w=innerWidth,h=innerHeight;
+  cv.width=w*d;cv.height=h*d;cx.setTransform(d,0,0,d,0,0);
+  const colors=["#FFE97A","#FFFFFF","#BCBCBC","#FF8FB8","#8FD8FF"];
+  bits=[];
+  for(const side of [0,1])for(let n=0;n<110;n++){
+    const dir=side?-1:1;
+    bits.push({x:side*w,y:h*.8,vx:dir*(2+Math.random()*w/95),vy:-(7+Math.random()*h/55),s:6+Math.random()*8,a:Math.random()*6,va:(Math.random()-.5)*.3,c:colors[n%5]});
+  }
+  cancelAnimationFrame(raf);
+  (function tick(){
+    cx.clearRect(0,0,w,h);
+    bits=bits.filter(p=>p.y<h+30);
+    for(const p of bits){
+      p.vy+=.28;p.vx*=.985;if(p.vy>4)p.vy=4;p.x+=p.vx+Math.sin(p.a);p.y+=p.vy;p.a+=p.va;
+      cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2*Math.abs(Math.cos(p.a*2))+1);cx.restore();
+    }
+    if(bits.length)raf=requestAnimationFrame(tick);
+  })();
+}
+function countUp(){
+  if(still)return;
+  const t0=performance.now();
+  (function step(t){const k=Math.min(1,Math.max(0,(t-t0)/900));$("amt").textContent="$"+Math.round(416*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)})(t0);
+}
+function show(id){
+  for(const s of ["party","plan","sent"])$(s).hidden=s!==id;
+  history.replaceState(null,"",id==="party"?location.pathname:"#"+id);
+  scrollTo(0,0);
+  if(id!=="party"){cancelAnimationFrame(raf);cx.clearRect(0,0,cv.width,cv.height)}
+}
+let choice="";
+document.querySelectorAll(".pick").forEach(b=>b.onclick=()=>{
+  choice=b.closest(".plan").dataset.name;
+  document.querySelectorAll(".plan").forEach(p=>{
+    const on=p.dataset.name===choice,btn=p.querySelector(".pick");
+    p.classList.toggle("on",on);btn.setAttribute("aria-pressed",on);btn.textContent=on?"Your pick ✓":"Choose this plan";
+  });
+});
+$("next").onclick=()=>show("plan");
+$("back").onclick=()=>{show("party");confetti()};
+$("again").onclick=confetti;
+$("send").onclick=()=>{
+  $("lean").textContent=choice?"Leaning toward: "+choice+".":"No favorite yet. Let's decide together.";
+  const m=$("msg").value.trim();$("said").hidden=!m;$("said").textContent=m?"Your note: “"+m+"”":"";
+  show("sent");
+};
+$("edit").onclick=()=>show("plan");
+if(location.hash==="#plan")show("plan");else{confetti();countUp()}
+</script>
+</body>
+</html>
